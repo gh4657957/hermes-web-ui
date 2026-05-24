@@ -211,6 +211,7 @@ export interface UsageStatsResponse {
     sessions: number
     errors: number
     cost: number
+    cost_cny: number
   }>
 }
 
