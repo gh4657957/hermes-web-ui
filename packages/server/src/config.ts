@@ -52,4 +52,5 @@ export const config = {
   uploadDir: process.env.UPLOAD_DIR || join(appHome, 'upload'),
   dataDir: resolve(__dirname, '..', 'data'),
   corsOrigins: process.env.CORS_ORIGINS || '*',
+  exchangeRate: parseFloat(process.env.EXCHANGE_RATE || '7.2'),
 }

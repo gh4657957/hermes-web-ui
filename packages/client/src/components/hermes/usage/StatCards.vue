@@ -1,21 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { formatTokens, formatCost } from '@/utils/format'
 import { useUsageStore } from '@/stores/hermes/usage'
 
 const { t } = useI18n()
 const usageStore = useUsageStore()
 
-function formatTokens(n: number): string {
-  if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M'
-  if (n >= 1000) return (n / 1000).toFixed(1) + 'K'
-  return String(n)
-}
 
-function formatCost(n: number): string {
-  if (n === 0) return '$0.00'
-  if (n < 0.01) return '<$0.01'
-  return '$' + n.toFixed(2)
-}
 </script>
 
 <template>
@@ -35,7 +26,7 @@ function formatCost(n: number): string {
     </div>
     <div class="stat-card">
       <div class="stat-label">{{ t('usage.estimatedCost') }}</div>
-      <div class="stat-value">{{ formatCost(usageStore.estimatedCost) }}</div>
+      <div class="stat-value">{{ formatCost(usageStore.estimatedCost, usageStore.exchangeRate) }}</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">{{ t('usage.cacheHitRate') }}</div>

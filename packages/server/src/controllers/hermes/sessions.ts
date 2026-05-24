@@ -422,10 +422,12 @@ export async function usageStats(ctx: any) {
     total_reasoning_tokens: hermes.reasoning_tokens,
     total_sessions: hermes.sessions,
     total_cost: hermes.cost,
+    total_cost_cny: hermes.cost * config.exchangeRate,
+    exchange_rate: config.exchangeRate,
     total_api_calls: hermes.total_api_calls,
     period_days: days,
     model_usage: hermes.by_model.sort((a, b) => (b.input_tokens + b.output_tokens) - (a.input_tokens + a.output_tokens)),
-    daily_usage: [...dayMap.values()],
+    daily_usage: [...dayMap.values()].map(d => ({ ...d, cost_cny: d.cost * config.exchangeRate, })),
   }
 }
 

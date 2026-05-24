@@ -189,6 +189,8 @@ export interface UsageStatsResponse {
   total_reasoning_tokens: number
   total_sessions: number
   total_cost: number
+  total_cost_cny: number
+  exchange_rate: number
   total_api_calls?: number
   period_days?: number
   model_usage: Array<{

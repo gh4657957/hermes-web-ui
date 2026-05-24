@@ -11,6 +11,7 @@ interface DailyUsage {
   sessions: number
   errors: number
   cost: number
+  cost_cny: number
   visualTokens: number
   inputPercent: number
   outputPercent: number
@@ -104,7 +105,11 @@ export const useUsageStore = defineStore('usage', () => {
     return ((totalCacheTokens.value / total) * 100)
   })
 
-  const estimatedCost = computed(() => stats.value?.total_cost ?? 0)
+  const estimatedCostCny = computed(() => stats.value?.total_cost_cny ?? 0)
+
+const exchangeRate = computed(() => stats.value?.exchange_rate ?? 7.2)
+
+const estimatedCost = computed(() => stats.value?.total_cost ?? 0)
 
   const modelUsage = computed<ModelUsage[]>(() => {
     if (!stats.value) return []
@@ -168,6 +173,8 @@ export const useUsageStore = defineStore('usage', () => {
     totalCacheTokens,
     cacheHitRate,
     estimatedCost,
+    estimatedCostCny,
+    exchangeRate,
     modelUsage,
     modelLegend,
     dailyUsage,
