@@ -13,6 +13,7 @@ import { deleteUsage, getUsage, getUsageBatch } from '../../db/hermes/usage-stor
 import type { UsageStatsModelRow, UsageStatsDailyRow } from '../../db/hermes/usage-store'
 import { getModelContextLength } from '../../services/hermes/model-context'
 import { getActiveProfileName, listProfileNamesFromDisk } from '../../services/hermes/hermes-profile'
+import { getExchangeRate } from '../../services/exchange-rate'
 import { isPathWithin } from '../../services/hermes/hermes-path'
 import { getGroupChatServer } from '../../routes/hermes/group-chat'
 import { logger } from '../../services/logger'
@@ -375,6 +376,7 @@ export async function contextLength(ctx: any) {
 }
 
 export async function usageStats(ctx: any) {
+  const rate = await getExchangeRate()
   const rawDays = parseInt(String(ctx.query?.days ?? '30'), 10)
   const days = Number.isFinite(rawDays) && rawDays > 0 ? Math.min(rawDays, 365) : 30
 
@@ -422,12 +424,12 @@ export async function usageStats(ctx: any) {
     total_reasoning_tokens: hermes.reasoning_tokens,
     total_sessions: hermes.sessions,
     total_cost: hermes.cost,
-    total_cost_cny: hermes.cost * config.exchangeRate,
-    exchange_rate: config.exchangeRate,
+    total_cost_cny: hermes.cost * rate,
+    exchange_rate: rate,
     total_api_calls: hermes.total_api_calls,
     period_days: days,
     model_usage: hermes.by_model.sort((a, b) => (b.input_tokens + b.output_tokens) - (a.input_tokens + a.output_tokens)),
-    daily_usage: [...dayMap.values()].map(d => ({ ...d, cost_cny: d.cost * config.exchangeRate, })),
+    daily_usage: [...dayMap.values()].map(d => ({ ...d, cost_cny: d.cost * rate, })),
   }
 }
 
